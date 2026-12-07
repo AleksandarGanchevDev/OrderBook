@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ob/events.hpp"
 #include "ob/order.hpp"
 
 #include <functional>
@@ -7,14 +8,14 @@
 #include <map>
 #include <unordered_map>
 #include <optional>
+#include <vector>
 
 namespace ob
 {
     class OrderBook
     {
     public:
-        void add(const Order &order);
-
+        std::vector<Trade> add(const Order &order);
         bool cancel (OrderId id);
 
         [[nodiscard]] std::optional<Price> bestBid() const;
